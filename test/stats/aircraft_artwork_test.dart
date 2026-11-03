@@ -284,6 +284,16 @@ void main() {
     () {
       const examples = {
         '空客321-231（sl）': 'a321-family-side-right-v1.webp',
+        '空客330-343（x）': 'a330-family-side-right-v1.webp',
+        '空客321-251（nx）': 'a321neo-side-right-v2.webp',
+        '空客320-251（n）': 'a320neo-family-side-right-v2.webp',
+        '空中客车３２１－２５１（ＮＸ）': 'a321neo-side-right-v2.webp',
+        '空客 Ａ３２０－２５１（ ｎ ）': 'a320neo-family-side-right-v2.webp',
+        '空客321-231（ SL ）（中型）': 'a321-family-side-right-v1.webp',
+        '空客330-941': 'a330-900neo-side-right-v2.webp',
+        '空客350-1041': 'a350-1000-side-right-v1.webp',
+        '空客380-841': 'a380-800-side-right-v1.webp',
+
         '空客 A321-231 (SL)': 'a321-family-side-right-v1.webp',
         'AIRBUS321-231（sharklets）': 'a321-family-side-right-v1.webp',
         '波音737－8L9（中型）': 'b737-family-side-right-v1.webp',
@@ -302,6 +312,9 @@ void main() {
         );
       }
       expect(aircraftArtworkAssetFor('波音321-231（SL）'), isNull);
+      expect(aircraftArtworkAssetFor('波音321-251（NX）'), isNull);
+      expect(aircraftArtworkAssetFor('空客320-251（未知）'), isNull);
+      expect(aircraftArtworkAssetFor('空客330-343（A350）'), isNull);
       expect(aircraftArtworkAssetFor('空客321-231 / 737-800'), isNull);
     },
   );

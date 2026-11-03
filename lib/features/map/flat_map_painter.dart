@@ -160,9 +160,9 @@ class FlatMapPainter extends CustomPainter {
   Color get _maritimeStroke => _surfaceColor;
 
   Color get _countryBoundary => transparentBackground
-      ? (_isLightPassportArtwork
-            ? Colors.white.withValues(alpha: .34)
-            : _surfaceColor)
+      ? (lightPalette
+            ? const Color(0xff9cafbd).withValues(alpha: .8)
+            : const Color(0xffa4b9c8).withValues(alpha: .5))
       : lightPalette
       ? const Color(0xffb7cad9)
       : AppColors.detailMapNightBoundary.withValues(alpha: .7);
@@ -170,9 +170,9 @@ class FlatMapPainter extends CustomPainter {
   Color get _nationalBoundary => _countryBoundary;
 
   Color get _internalBoundary => transparentBackground
-      ? (_isLightPassportArtwork
-            ? Colors.white.withValues(alpha: .15)
-            : _surfaceColor)
+      ? (lightPalette
+            ? const Color(0xff9cafbd).withValues(alpha: .55)
+            : const Color(0xffa4b9c8).withValues(alpha: .32))
       : lightPalette
       ? const Color(0xffb7cad9).withValues(alpha: .7)
       : AppColors.detailMapNightBoundary.withValues(alpha: .4);
@@ -291,10 +291,10 @@ class FlatMapPainter extends CustomPainter {
     // Boundaries are static in flight mode and stay in the cached base layer.
     // Travel fills must remain beneath them, so that mode keeps boundaries in
     // the overlay where there is no per-frame route animation.
-    // Both glass passport themes use a clean continental silhouette instead.
-    if (!_isPassportArtwork &&
-        ((paintsBase && mode == MapMode.flight) ||
-            (paintsOverlay && mode == MapMode.travelFootprint))) {
+    // Passport borders also belong to the cached base layer, so route
+    // animation does not require repainting country and province geometry.
+    if ((paintsBase && mode == MapMode.flight) ||
+        (paintsOverlay && mode == MapMode.travelFootprint)) {
       _drawPolygons(
         canvas,
         size,

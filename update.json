@@ -1,9 +1,9 @@
 {
-  "version": "1.6.3",
-  "build": 22,
-  "releaseUrl": "https://github.com/yiming-space/flight-footprint/releases/tag/v1.6.3",
-  "apkUrl": "https://github.com/yiming-space/flight-footprint/releases/download/v1.6.3/app-release.apk",
-  "apkSize": 147185476,
-  "apkSha256": "9993979f6e0aa3c54fdaa4ab4eb8c3c44947c7a35eed7fae93d72826281bf02f",
-  "notes": "优化统计页面加载与切换，调整启动画面，修复已处理中转记录的显示与冲突提示。"
+  "version": "1.6.4",
+  "build": 23,
+  "releaseUrl": "https://github.com/yiming-space/flight-footprint/releases/tag/v1.6.4",
+  "apkUrl": "https://github.com/yiming-space/flight-footprint/releases/download/v1.6.4/app-release.apk",
+  "apkSize": 147189528,
+  "apkSha256": "6b65e0f10151b5cc4a541411de823142c79f2591c9c0ad464c88ff2516c80070",
+  "notes": "扩展中文空客机型插画匹配，恢复飞行护照卡地图的国界与省界。"
 }

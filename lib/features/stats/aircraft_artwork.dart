@@ -2,20 +2,7 @@
 /// aircraft family. This is presentation-only: collection keys and flight data
 /// retain the recorded model. Unknown labels and conflicting brands do not match.
 String? aircraftArtworkAssetFor(String type) {
-  var model = type
-      .trim()
-      .toUpperCase()
-      .replaceAll(RegExp(r'[－–—−]'), '-')
-      .replaceAll('（', '(')
-      .replaceAll('）', ')');
-  // Some airline and imported records add only a cabin-size annotation.
-  // Strip known descriptors, not arbitrary model or aircraft registrations.
-  model = model.replaceFirst(
-    RegExp(
-      r'\s*\((?:大|中|小|宽体|窄体|大型|中型|小型|WIDEBODY|NARROWBODY|SL|SHARKLET|SHARKLETS|WL|WINGLETS)\)\s*$',
-    ),
-    '',
-  );
+  var model = _normalizeArtworkLabel(type);
   String? brand;
   for (final prefix in _artworkBrandPrefixes) {
     final match = prefix.pattern.firstMatch(model);
@@ -79,7 +66,23 @@ String? _matchArtworkKnownVariant(String model, String? brand) {
 final _knownVariantFamilies = [
   (
     brand: 'airbus',
-    pattern: RegExp(r'^A330[23]\d{2}$'),
+    pattern: RegExp(r'^A330[89]\d{2}$'),
+    asset: 'assets/images/aircraft/a330-900neo-side-right-v2.webp',
+  ),
+  (
+    brand: 'airbus',
+    pattern: RegExp(r'^A35010\d{2}$'),
+    asset: 'assets/images/aircraft/a350-1000-side-right-v1.webp',
+  ),
+  (
+    brand: 'airbus',
+    pattern: RegExp(r'^A3808\d{2}$'),
+    asset: 'assets/images/aircraft/a380-800-side-right-v1.webp',
+  ),
+
+  (
+    brand: 'airbus',
+    pattern: RegExp(r'^A330[23]\d{2}X?$'),
     asset: 'assets/images/aircraft/a330-family-side-right-v1.webp',
   ),
   (
@@ -113,6 +116,63 @@ final _knownVariantFamilies = [
     asset: 'assets/images/aircraft/b777-300er-side-right-v1.webp',
   ),
 ];
+
+String _normalizeArtworkLabel(String label) {
+  // Full-width input is common in Chinese airline records and OCR output.
+  var model =
+      String.fromCharCodes(
+            label.runes.map(
+              (rune) => rune >= 0xFF01 && rune <= 0xFF5E ? rune - 0xFEE0 : rune,
+            ),
+          )
+          .trim()
+          .toUpperCase()
+          .replaceAll(RegExp(r'[\u200B-\u200D\uFEFF]'), '')
+          .replaceAll(RegExp(r'[－–—−]'), '-')
+          .replaceAll('（', '(')
+          .replaceAll('）', ')');
+  final annotation = RegExp(r'\s*\(\s*([^()]*)\s*\)\s*$');
+  while (true) {
+    final match = annotation.firstMatch(model);
+    if (match == null) break;
+    final token = match.group(1)!.trim().replaceAll(RegExp(r'\s+'), '');
+    if (_artworkAnnotations.contains(token)) {
+      model = model.substring(0, match.start).trimRight();
+      continue;
+    }
+    // N/NX are model suffixes, not disposable notes: preserve the neo
+    // generation when a provider puts the suffix inside parentheses.
+    if (const {'N', 'NX', 'X'}.contains(token)) {
+      final base = model.substring(0, match.start).trimRight();
+      model = _compactArtworkModel(base).endsWith(token) ? base : '$base$token';
+    }
+    break;
+  }
+  return model;
+}
+
+const _artworkAnnotations = {
+  '大',
+  '中',
+  '小',
+  '宽体',
+  '窄体',
+  '大型',
+  '中型',
+  '小型',
+  '大型机',
+  '中型机',
+  '小型机',
+  '宽体客机',
+  '窄体客机',
+  'WIDEBODY',
+  'NARROWBODY',
+  'SL',
+  'SHARKLET',
+  'SHARKLETS',
+  'WL',
+  'WINGLETS',
+};
 
 String _compactArtworkModel(String value) =>
     value.replaceAll(RegExp(r'[\s-]'), '');

@@ -28,42 +28,62 @@ const _bundle = GeoJsonMapBundle(
 );
 
 void main() {
-  testWidgets('glass passport silhouettes omit country and internal strokes', (
-    tester,
-  ) async {
-    await tester.runAsync(() async {
-      for (final light in [true, false]) {
-        Future<List<int>> render(bool boundaries) async {
-          final painter = FlatMapPainter(
-            data: GeoJsonMapBundle(
-              land: _bundle.land,
-              countries: boundaries ? _bundle.land : _empty,
-              provinces: _empty,
-              nationalBoundary: boundaries ? _bundle.land : _empty,
-              internalBoundaries: boundaries ? _bundle.land : _empty,
-              maritimeMarks: _empty,
-            ),
-            lightPalette: light,
-            transparentBackground: true,
-            compactWorldViewport: true,
-            showGrid: false,
-          );
-          final recorder = ui.PictureRecorder();
-          painter.paint(Canvas(recorder), const Size(400, 240));
-          final picture = recorder.endRecording();
-          final image = await picture.toImage(400, 240);
-          try {
-            return (await image.toByteData())!.buffer.asUint8List().toList();
-          } finally {
-            image.dispose();
-            picture.dispose();
+  testWidgets(
+    'glass passport renders country and province boundaries in both themes',
+    (tester) async {
+      await tester.runAsync(() async {
+        for (final light in [true, false]) {
+          Future<List<int>> render(String boundary) async {
+            final painter = FlatMapPainter(
+              data: GeoJsonMapBundle(
+                land: _bundle.land,
+                countries: boundary == 'country' ? _bundle.land : _empty,
+                provinces: _empty,
+                nationalBoundary: boundary == 'national'
+                    ? _bundle.land
+                    : _empty,
+                internalBoundaries: boundary == 'province'
+                    ? const GeoJsonMapData(
+                        polygons: [],
+                        lines: [
+                          MapLine([
+                            [0, -20],
+                            [0, 20],
+                          ]),
+                        ],
+                      )
+                    : _empty,
+                maritimeMarks: _empty,
+              ),
+              lightPalette: light,
+              transparentBackground: true,
+              compactWorldViewport: true,
+              showGrid: false,
+            );
+            final recorder = ui.PictureRecorder();
+            painter.paint(Canvas(recorder), const Size(400, 240));
+            final picture = recorder.endRecording();
+            final image = await picture.toImage(400, 240);
+            try {
+              return (await image.toByteData())!.buffer.asUint8List().toList();
+            } finally {
+              image.dispose();
+              picture.dispose();
+            }
+          }
+
+          final withoutBorders = await render('none');
+          for (final boundary in ['country', 'national', 'province']) {
+            expect(
+              await render(boundary),
+              isNot(equals(withoutBorders)),
+              reason: '$boundary should be visible in light=$light',
+            );
           }
         }
-
-        expect(await render(true), await render(false));
-      }
-    });
-  });
+      });
+    },
+  );
 
   testWidgets('offline light and dark land and sea share detailed-map colors', (
     tester,

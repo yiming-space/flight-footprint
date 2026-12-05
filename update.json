@@ -1,9 +1,9 @@
 {
-  "version": "1.6.4",
-  "build": 23,
-  "releaseUrl": "https://github.com/yiming-space/flight-footprint/releases/tag/v1.6.4",
-  "apkUrl": "https://github.com/yiming-space/flight-footprint/releases/download/v1.6.4/app-release.apk",
-  "apkSize": 147189528,
-  "apkSha256": "6b65e0f10151b5cc4a541411de823142c79f2591c9c0ad464c88ff2516c80070",
-  "notes": "扩展中文空客机型插画匹配，恢复飞行护照卡地图的国界与省界。"
+  "version": "1.6.5",
+  "build": 24,
+  "releaseUrl": "https://github.com/yiming-space/flight-footprint/releases/tag/v1.6.5",
+  "apkUrl": "https://github.com/yiming-space/flight-footprint/releases/download/v1.6.5/app-release.apk",
+  "apkSize": 147239748,
+  "apkSha256": "bd3ea2382c96184cdd11f107aebea6d2a72cebe0806f86a4b0bbbe0a0e4ec44e",
+  "notes": "首页新增极繁航线模式，统一航线配色，并优化飞行护照分享与探索世界页面。"
 }

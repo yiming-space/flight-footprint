@@ -1,60 +1,55 @@
-# 航迹 · Flight Footprint
+<p align="center">
+  <img src="https://yiming-space.github.io/flight-footprint/assets/logo.png" alt="航迹 App 图标" width="92">
+</p>
 
-一个独立、本地优先的 Flutter 飞行记录应用。Android 最新版为 `1.6.4`；记录保存在设备内，无需登录。详细底图、可选云同步及版本检查需要联网，核心记录功能可离线使用。
+<h1 align="center">航迹 · Flight Footprint</h1>
 
-![Flight Footprint v1.2.0：平面航线地图、地球模式与飞行护照卡](docs/images/flight-footprint-v1.2.0-showcase.png)
+<p align="center"><strong>记录航班，在地图上回看飞过的航线。</strong></p>
 
-*Android 模拟器实拍 · 深色主题 · 上图为 v1.2.0 历史展示，不代表最新界面*
+<p align="center">
+  <a href="https://yiming-space.github.io/flight-footprint/">官方网站</a>
+  · <a href="https://github.com/yiming-space/flight-footprint/releases/latest/download/app-release.apk">下载 Android APK</a>
+  · <a href="https://github.com/yiming-space/flight-footprint/releases">发布记录</a>
+  · <a href="https://github.com/yiming-space/flight-footprint/issues">反馈与建议</a>
+</p>
 
-## 主要功能
+航迹是一款本地优先的飞行记录应用。你可以点亮到访的城市和地区、查看飞行里程和搭乘过的机型，也可以把一年的航迹保存成一张飞行护照。核心记录可离线使用，无需注册账号。
 
-- 飞行地图与旅行足迹切换；首页默认详细平面地图，支持缩放、拖动、点选和定位，首页与横向全屏地图显示航线方向箭头；地球模式支持真实昼夜、旋转与航线动画
-- 旅行足迹按国家 / 地区与中国行政区统计；详细地图点亮已到访板块，地球模式显示足迹点；往返航线以左右分开的弧线示意，真实轨迹保留原样
-- 航班记录支持年份筛选、搜索、编辑、删除，以及机场和航班信息自动补全；录入与展示按机场时区处理本地时间
-- 统计总里程、飞行时间、航班、机场、航线、机型、航司、城市与国家 / 地区，并生成可保存或分享的飞行护照卡
-- 已解锁机型配有16张专属插画、12张家族正侧面代表图和1张旧通用参考图；支持循环透视卡组与翻转展开详情，家族图不代表每个子型号的精确外观
-- 城市及国家／地区统计同时纳入已完成航班与保存足迹；航司／城市排行支持胶囊增长与次数跟随，国家统计采用圆形旗帜矩阵
-- 探索详情提供常住城市设置、最远足迹纪念卡与解锁大洲；新增四张可循环滑动的飞行记忆卡，展示新抵达城市、最常飞航线及首次记录机型。估算距离不等同于实际飞行里程
-- SQLite 本地数据存储
-- JSON 备份导出与恢复导入（兼容网页版导出记录）
-- 中文 / English 全局切换
-- 打开 App 首页自动静默检查更新，有新版本时提示；「我的」保留手动版本检查，Android 可下载新版 APK，macOS 可下载并打开 DMG
-- 航空公司与航班号必填，可选通过 ADSBdb / FlightBoard 兼容路线源自动补全
-- 实验性实时机型补全仅供开发验证，正式包默认关闭实时查询与 ADSB.lol 路线回退，保留常规航班补全和手动机型。接口使用条件确认前不作为正式版功能承诺，详见 [能力与限制](docs/free-aircraft-lookup.md)。
-- 可选连接自建 Cloudflare Worker + D1，支持本地覆盖云端与云端恢复到本地
-- macOS 桌面端采用侧栏 + 工作区布局，适配大屏窗口
-- 深色 / 浅色主题、磨砂玻璃导航与卡片、中文 / English 和本地优先数据策略
+## 界面预览
+
+| 航迹地图 | 年度飞行护照 | 机型图鉴 |
+| :---: | :---: | :---: |
+| <img src="https://yiming-space.github.io/flight-footprint/assets/map.png" alt="航迹地图与机场标点" width="200"> | <img src="https://yiming-space.github.io/flight-footprint/assets/passport.webp" alt="年度飞行护照卡" width="245"> | <img src="https://yiming-space.github.io/flight-footprint/assets/aircraft.webp" alt="机型插画与搭乘统计" width="200"> |
 
 ## 下载
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>Android</h3>
-      <p>APK · v1.6.4 · 本地优先</p>
-      <a href="https://github.com/yiming-space/flight-footprint/releases/download/v1.6.4/app-release.apk">
-        <img alt="下载 Android APK" src="https://img.shields.io/badge/下载_Android_APK-9BEA3D?style=for-the-badge&logo=android&logoColor=0B1017&labelColor=0B1017" />
-      </a>
-    </td>
-    <td width="50%" valign="top">
-      <h3>macOS</h3>
-      <p>DMG · v1.1.5 · 桌面端双栏布局</p>
-      <a href="https://github.com/yiming-space/flight-footprint/releases/download/v1.1.5/flight_footprint-macos-v1.1.5.dmg">
-        <img alt="下载 macOS DMG" src="https://img.shields.io/badge/下载_macOS_DMG-9BEA3D?style=for-the-badge&logo=apple&logoColor=0B1017&labelColor=0B1017" />
-      </a>
-    </td>
-  </tr>
-</table>
+| 平台 | 安装包 |
+| --- | --- |
+| **Android** | [下载最新通用 APK](https://github.com/yiming-space/flight-footprint/releases/latest/download/app-release.apk) · [在官网查看版本](https://yiming-space.github.io/flight-footprint/#download) |
+| **macOS** | [下载 v1.1.5 开发版 DMG](https://github.com/yiming-space/flight-footprint/releases/download/v1.1.5/flight_footprint-macos-v1.1.5.dmg) |
 
-<p>
-  <a href="https://github.com/yiming-space/flight-footprint/releases">
-    <img alt="查看所有版本" src="https://img.shields.io/badge/查看所有版本-202833?style=for-the-badge&logo=github&logoColor=FFFFFF" />
-  </a>
-</p>
+Android 安装时按系统提示允许浏览器或文件管理器安装 APK。macOS 开发版未进行 Apple Developer 签名与公证。下方功能以 Android 版为准。
 
-macOS 安装包为当前开发分发版，未进行 Apple Developer 签名与公证。首次打开若被 Gatekeeper 拦截，请在 Finder 中右键 App 选择「打开」，或到「系统设置 → 隐私与安全性」允许打开。App 内检查更新会根据平台选择 APK 或 DMG；macOS 下载完成后会打开 DMG，由用户将 App 拖入「应用程序」完成替换。
+## 主要功能
 
-## 本地运行
+| 功能 | 可以做什么 |
+| --- | --- |
+| **航迹地图** | 在平面地图或地球模式查看飞过的航线。平面地图支持方向箭头、定位和简洁／极繁航线显示。 |
+| **旅行足迹** | 点亮到访地区，查看城市、国家／地区、大洲，以及最远足迹和常飞航线。 |
+| **飞行护照** | 按年份汇总飞行里程、时间、机场及航线，在护照卡上查看地图并保存或分享图片。 |
+| **航班记录与导入** | 管理待出行和已结束航班，搜索航线、航司或机型。支持 Excel、系统日历和航班截图导入，核对后保存。 |
+| **机型与统计** | 查看搭乘过的机型插画，以及航司、机型、机场和航线排行。 |
+| **备份与恢复** | 导出和导入 JSON，或通过自建的 Cloudflare Worker + D1 手动同步。 |
+
+支持中文和 English，以及深色、浅色主题。未记录实测轨迹时，地图弧线为航线示意。
+
+## 数据与隐私
+
+航班和足迹保存在设备的 SQLite 数据库。机场坐标、行政区边界和备用地图随安装包提供。详细底图、可选的在线航班补全、版本检查及云端同步需要联网。在线地图瓦片请求会透露所查看的区域，飞行记录与足迹数据保存在本地，除非你主动启用同步。
+
+[查看官网隐私说明](https://yiming-space.github.io/flight-footprint/privacy.html)
+
+## 开发与自托管
 
 ```bash
 flutter pub get
@@ -62,47 +57,26 @@ flutter test
 flutter run
 ```
 
-## 数据原则
+<details>
+<summary>设置可选云同步</summary>
 
-- SQLite 是设备内唯一真实数据源。
-- 机场坐标、行政区边界与备用地图资源随安装包提供。
-- 首页默认详细底图使用 MapLibre + OpenFreeMap，需联网获取地图瓦片，加载失败时提供本地备用与重试；地球模式和护照卡保留本地绘制。地图瓦片请求会透露所查看的区域，但不会上传本地飞行记录和足迹数据。
-- 机场索引由 [OurAirports 公共机场数据](https://ourairports.com/data/) 生成，保留 IATA、ICAO、正式名、行政城市、机场类型、定期航班标记和别名；生成脚本为 `tool/generate_airport_index.py`。
-- 索引保留上一个版本中已移除的 IATA 别名，避免历史记录因数据源更新而失去坐标。
-- 核心记录功能不要求账号、配对码或网络；首页启动时自动检查更新，以及「我的」手动检查更新时需要联网。无更新或自动检查失败不弹提示，离线使用不受影响。
-- 未连接云端时完全离线可用；连接云端也不会改变 SQLite 本地数据源。
+1. 部署项目的 Cloudflare Worker + D1 模板，在 Worker Secret 中设置独立的 `BOOTSTRAP_SECRET`。
+2. 在「我的 → 云端同步」新建资料库，填入 Worker 地址和初始化密钥，并保存恢复码。
+3. 在其他设备选择「恢复已有云端」，用 Worker 地址和恢复码配对。
+4. 可手动选择「本地覆盖云端」或「云端恢复到本地」。统计结果在设备端重新计算。
 
-## 可选云端同步
+初始化密钥、恢复码与设备令牌应由自己保管。
 
-云端同步使用你自己部署的 Cloudflare Worker + D1，飞行记录和旅行足迹由你的 Cloudflare 账号管理。
+</details>
 
-### 快速搭建
+<details>
+<summary>反馈服务与开发资料</summary>
 
-1. 准备 Cloudflare 账号，部署配套的 Worker + D1 模板。
-2. 部署时设置 `BOOTSTRAP_SECRET`，建议用密码管理器生成不少于 32 个字符的随机字符串。
-3. 部署完成后复制 Worker 地址，稍后填入 App。
+- 「我的 → 反馈与建议」可在确认后提交公开 GitHub Issue。提交内容包括填写的标题、描述及可选的版本与平台信息，App 不会自动附上行程、定位、日志或设备标识。
+- 自托管反馈服务时，将仓库限定 Token 存为 Worker Secret，构建时传入 `--dart-define=FLIGHT_FOOTPRINT_FEEDBACK_URL=<你的反馈接口>`。见[反馈 Worker 文档](services/feedback-worker/README.md)。
+- [机场时区数据](docs/airport-timezone-data.md) · [机型查询能力与限制](docs/free-aircraft-lookup.md) · [本地变更记录](CHANGELOG.md)
 
-### App 使用
-
-1. 打开「我的 → 云端同步」，首次选择「新建云端」，输入 Worker 地址和初始化密钥。
-2. App 创建资料库并显示一次恢复码，请立即离线保存。
-3. 其他设备选择「恢复已有云端」，输入同一个 Worker 地址和恢复码即可配对。
-4. 「本地覆盖云端」上传本机的飞行记录和旅行足迹；「云端恢复到本地」下载云端数据。
-5. 当前为手动同步，使用前后按需操作；未配置云端时 App 仍可离线使用。
-
-安全提示：初始化密钥、恢复码和设备令牌只应由自己保存，不要上传到公开仓库或放进截图。云端只保存飞行记录（含航迹点）和旅行足迹，统计数据会在设备本地重新计算。
-
-## 反馈与建议
-
-「我的 → 反馈与建议」提供 App 内的 Bug / 功能建议表单。官方 Android 包已配置独立的 [反馈 Worker](services/feedback-worker/README.md) 公共接口 `https://flight-footprint-feedback.hjmingg-gushen.workers.dev/v1/feedback`。自建时需配置 GitHub 仓库限定 Token，并用下面的参数构建 App：
-
-```sh
-flutter run --dart-define=FLIGHT_FOOTPRINT_FEEDBACK_URL=https://flight-footprint-feedback.hjmingg-gushen.workers.dev/v1/feedback
-```
-
-GitHub 写入凭证只存放在 Worker 的 Secret 中，不进入安装包。尚未配置 Token 时，接口会安全地拒绝提交。
-
-用户确认后，标题、描述及可选的版本与平台信息会公开发布为 GitHub Issue；不自动上传行程、定位、日志或设备标识。提交限流、同一表单重试去重由服务端处理，提交失败时内容保留在当前表单（退出后不保存）。
+</details>
 
 ## 致谢
 
@@ -119,3 +93,7 @@ GitHub 写入凭证只存放在 Worker 的 Secret 中，不进入安装包。尚
 - [OurAirports](https://ourairports.com/data/)：机场索引数据，公共领域。
 
 产品交互与视觉方向参考过 Flighty 等飞行记录产品，仅作为设计参考，不包含其代码或素材。
+
+## 许可证
+
+[MIT](LICENSE)

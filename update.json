@@ -1,9 +1,9 @@
 {
-  "version": "1.6.5",
-  "build": 24,
-  "releaseUrl": "https://github.com/yiming-space/flight-footprint/releases/tag/v1.6.5",
-  "apkUrl": "https://github.com/yiming-space/flight-footprint/releases/download/v1.6.5/app-release.apk",
-  "apkSize": 147239748,
-  "apkSha256": "bd3ea2382c96184cdd11f107aebea6d2a72cebe0806f86a4b0bbbe0a0e4ec44e",
-  "notes": "首页新增极繁航线模式，统一航线配色，并优化飞行护照分享与探索世界页面。"
+  "version": "1.6.6",
+  "build": 25,
+  "releaseUrl": "https://github.com/yiming-space/flight-footprint/releases/tag/v1.6.6",
+  "apkUrl": "https://github.com/yiming-space/flight-footprint/releases/download/v1.6.6/app-release.apk",
+  "apkSize": 147253424,
+  "apkSha256": "1c3206658ee62eea2384e0193e34e66f7e48b2ff20c9907b7b451cc726efac30",
+  "notes": "恢复飞行护照地图切换年份时的镜头聚焦动画，略微调暗首页足迹地图的已到访板块。"
 }

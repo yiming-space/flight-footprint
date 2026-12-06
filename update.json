@@ -1,0 +1,9 @@
+{
+  "version": "1.6.6",
+  "build": 25,
+  "releaseUrl": "https://github.com/yiming-space/flight-footprint/releases/tag/v1.6.6",
+  "apkUrl": "https://github.com/yiming-space/flight-footprint/releases/download/v1.6.6/app-release.apk",
+  "apkSize": 147249992,
+  "apkSha256": "2bb5a272878ebe7176179e51f69309ff46113faf077c9f7f94616e09e4c21691",
+  "notes": "恢复飞行护照地图的镜头聚焦动画，修复放大时的裁切，并略微调暗首页足迹地图的已到访板块。"
+}

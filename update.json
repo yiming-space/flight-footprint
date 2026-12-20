@@ -1,9 +1,9 @@
 {
-  "version": "1.6.7",
-  "build": 26,
-  "releaseUrl": "https://github.com/yiming-space/flight-footprint/releases/tag/v1.6.7",
-  "apkUrl": "https://github.com/yiming-space/flight-footprint/releases/download/v1.6.7/app-release.apk",
-  "apkSize": 147561545,
-  "apkSha256": "512585a11eda0dcb498764e284f517101caa906cac6ca8b430b9a68e6f82de3f",
-  "notes": "新增竖屏飞行总结。按日期回放航班，镜头跟随飞机起飞和抵达，逐段更新飞行统计，支持导出 1080 × 1920 视频。"
+  "version": "1.6.8",
+  "build": 27,
+  "releaseUrl": "https://github.com/yiming-space/flight-footprint/releases/tag/v1.6.8",
+  "apkUrl": "https://github.com/yiming-space/flight-footprint/releases/download/v1.6.8/app-release.apk",
+  "apkSize": 147796421,
+  "apkSha256": "0b29f744ab172ae24ffdb69ab81290956b38d227838e1a8aeb9907afafeaf7b9",
+  "notes": "优化飞行总结视频播放与导出体验，新增飞行成就解锁卡片和动画。"
 }
